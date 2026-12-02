@@ -1,0 +1,58 @@
+﻿@{
+    ViewData["Title"] = "My Portfolio";
+}
+
+<div class="hero">
+    <div class="text-center">
+        <h1 class="display-4">Welcome to My Portfolio</h1>
+        <p class="lead">Showcasing my coursework, projects, and learning journey</p>
+        <a asp-controller="Courses" asp-action="Index" class="btn btn-light btn-lg mt-3">View My Work</a>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-4 mb-4">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">📚 Courses</h5>
+                <p class="card-text">Explore the courses I've taken and the concepts I've mastered throughout my education.</p>
+                <a asp-controller="Courses" asp-action="Index" class="btn btn-primary btn-sm">View Courses</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4 mb-4">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">🛠️ Projects</h5>
+                <p class="card-text">Discover the projects I've developed, complete with descriptions, technologies, and images.</p>
+                <a asp-controller="Courses" asp-action="Index" class="btn btn-primary btn-sm">View Projects</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4 mb-4">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">💡 Skills</h5>
+                <p class="card-text">See what technologies and tools I've learned throughout my coursework and projects.</p>
+                <a asp-controller="Courses" asp-action="Index" class="btn btn-primary btn-sm">Learn More</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-5">
+    <div class="col-md-12">
+        <div class="card bg-light">
+            <div class="card-body text-center">
+                <h5 class="card-title">About This Portfolio</h5>
+                <p class="card-text">
+                    This portfolio website is built with ASP.NET Core MVC and demonstrates concepts in
+                    database design, server-side rendering, form validation, and error handling. 
+                    It showcases a selection of projects from my coursework.
+                </p>
+            </div>
+        </div>
+    </div>
+</div>

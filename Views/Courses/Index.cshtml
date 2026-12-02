@@ -1,0 +1,45 @@
+@model IEnumerable<portfolio.Models.Course>
+
+@{
+    ViewData["Title"] = "Courses";
+}
+
+<div class="container mt-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1>My Courses</h1>
+        <div>
+            <a asp-action="Create" class="btn btn-success">Add Course</a>
+            <a asp-action="ViewerMode" class="btn btn-outline-secondary">Switch to Viewer Mode</a>
+        </div>
+    </div>
+
+    @if (Model != null && Model.Any())
+    {
+        <div class="row">
+            @foreach (var course in Model)
+            {
+                <div class="col-md-6 mb-4">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h5 class="card-title">@course.Name</h5>
+                            <p class="card-text text-muted">@course.Code</p>
+                            @if (!string.IsNullOrEmpty(course.Description))
+                            {
+                                <p class="card-text">@course.Description</p>
+                            }
+                        </div>
+                        <div class="card-footer bg-light">
+                            <a asp-action="Details" asp-route-id="@course.CourseId" class="btn btn-sm btn-primary">View Projects</a>
+                            <a asp-action="Edit" asp-route-id="@course.CourseId" class="btn btn-sm btn-warning">Edit</a>
+                            <a asp-action="Delete" asp-route-id="@course.CourseId" class="btn btn-sm btn-danger">Delete</a>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+    else
+    {
+        <p>No courses yet. <a asp-action="Create">Create your first course</a></p>
+    }
+</div>

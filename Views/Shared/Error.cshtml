@@ -1,0 +1,49 @@
+﻿@model ErrorViewModel
+@{
+    ViewData["Title"] = "Error";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="alert alert-danger" role="alert">
+                <h1 class="display-4">⚠️ Error</h1>
+                <p class="lead">An unexpected error occurred while processing your request.</p>
+            </div>
+
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">What Happened?</h5>
+                    <p class="card-text">
+                        We encountered an error that prevented us from completing your request. 
+                        Our team has been notified of this issue.
+                    </p>
+
+                    @if (Model.ShowRequestId)
+                    {
+                        <p class="text-muted">
+                            <strong>Request ID:</strong><br>
+                            <code>@Model.RequestId</code>
+                        </p>
+                    }
+
+                    <div class="mt-4">
+                        <a asp-controller="Home" asp-action="Index" class="btn btn-primary">Back to Home</a>
+                        <a asp-controller="Courses" asp-action="Index" class="btn btn-secondary">View Portfolio</a>
+                    </div>
+                </div>
+            </div>
+
+            @if (Model.ShowRequestId)
+            {
+                <div class="alert alert-info mt-3">
+                    <h6>Development Information</h6>
+                    <p class="small">
+                        You're seeing this because you're in development mode. 
+                        In production, error details are not displayed to users.
+                    </p>
+                </div>
+            }
+        </div>
+    </div>
+</div>

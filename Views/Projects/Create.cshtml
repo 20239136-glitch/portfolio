@@ -1,0 +1,121 @@
+@model portfolio.Controllers.ProjectCreateEditViewModel
+
+@{
+    ViewData["Title"] = "Create Project";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <h1>Create New Project</h1>
+
+            <form asp-action="Create" method="post" class="mt-4" id="projectForm">
+                <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+
+                <div class="form-group mb-3">
+                    <label asp-for="CourseId" class="form-label">Course *</label>
+                    <select asp-for="CourseId" class="form-select" required>
+                        <option value="">-- Select a course --</option>
+                        @if (ViewBag.Courses != null)
+                        {
+                            @foreach (var course in ViewBag.Courses)
+                            {
+                                <option value="@course.CourseId">@course.Name (@course.Code)</option>
+                            }
+                        }
+                    </select>
+                    <span asp-validation-for="CourseId" class="text-danger"></span>
+                </div>
+
+                <div class="form-group mb-3">
+                    <label asp-for="Title" class="form-label">Title *</label>
+                    <input asp-for="Title" class="form-control" placeholder="Project title" required minlength="2" maxlength="150">
+                    <span asp-validation-for="Title" class="text-danger"></span>
+                </div>
+
+                <div class="form-group mb-3">
+                    <label asp-for="Description" class="form-label">Description</label>
+                    <textarea asp-for="Description" class="form-control" placeholder="Project description" rows="4" maxlength="500"></textarea>
+                    <span asp-validation-for="Description" class="text-danger"></span>
+                </div>
+
+                <div class="form-group mb-3">
+                    <label asp-for="Technologies" class="form-label">Technologies</label>
+                    <input asp-for="Technologies" class="form-control" placeholder="e.g., C#, ASP.NET Core, SQL Server" maxlength="250">
+                    <span asp-validation-for="Technologies" class="text-danger"></span>
+                </div>
+
+                <div class="form-group mb-3">
+                    <label asp-for="VideoUrl" class="form-label">Video URL</label>
+                    <input asp-for="VideoUrl" class="form-control" type="url" placeholder="https://youtube.com/watch?v=... or any video link" maxlength="500">
+                    <small class="text-muted">Must be a valid URL (http or https)</small>
+                    <span asp-validation-for="VideoUrl" class="text-danger"></span>
+                </div>
+
+                <div class="form-group mb-3">
+                    <label asp-for="ImageUrlsText" class="form-label">Image URLs *</label>
+                    <textarea asp-for="ImageUrlsText" class="form-control" placeholder="One image URL per line&#10;Example:&#10;https://example.com/image1.jpg&#10;https://example.com/image2.png" rows="6" required></textarea>
+                    <small class="text-muted">
+                        Enter one image URL per line. Each URL must end with .jpg, .jpeg, .png, .gif, .webp, or .svg
+                    </small>
+                    <span asp-validation-for="ImageUrlsText" class="text-danger"></span>
+                </div>
+
+                <div class="form-group">
+                    <button type="submit" class="btn btn-success">Create Project</button>
+                    <a asp-controller="Courses" asp-action="Index" class="btn btn-secondary">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+
+    <script>
+        document.getElementById('projectForm').addEventListener('submit', function(e) {
+            // Client-side validation for image URLs
+            const imageUrlsText = document.getElementById('ImageUrlsText').value;
+            const videoUrl = document.getElementById('VideoUrl').value;
+
+            const imageRegex = /^https?:\/\/[^\s]+\.(jpg|jpeg|png|gif|webp|svg)$/i;
+            const urlRegex = /^https?:\/\/[^\s\/$?.#].[^\s]*$/i;
+
+            const urls = imageUrlsText.split('\n')
+                .map(u => u.trim())
+                .filter(u => u.length > 0);
+
+            if (urls.length === 0) {
+                e.preventDefault();
+                alert('At least one image URL is required.');
+                return false;
+            }
+
+            // Check for duplicates
+            if (urls.length !== new Set(urls).size) {
+                e.preventDefault();
+                alert('Image URLs must be unique.');
+                return false;
+            }
+
+            // Validate each URL
+            for (let url of urls) {
+                if (!imageRegex.test(url)) {
+                    e.preventDefault();
+                    alert('Invalid image URL format: ' + url + '\nURLs must end with .jpg, .jpeg, .png, .gif, .webp, or .svg');
+                    return false;
+                }
+            }
+
+            // Validate video URL if provided
+            if (videoUrl && !urlRegex.test(videoUrl)) {
+                e.preventDefault();
+                alert('Video URL must be a valid URL starting with http:// or https://');
+                return false;
+            }
+        });
+    </script>
+}

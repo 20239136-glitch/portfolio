@@ -1,0 +1,65 @@
+@model portfolio.Models.Course
+
+@{
+    ViewData["Title"] = Model.Name;
+}
+
+<div class="container mt-5">
+    <div class="row mb-4">
+        <div class="col-md-8">
+            <h1>@Model.Name</h1>
+            <p class="text-muted"><strong>Code:</strong> @Model.Code</p>
+            @if (!string.IsNullOrEmpty(Model.Description))
+            {
+                <p>@Model.Description</p>
+            }
+        </div>
+        <div class="col-md-4 text-end">
+            <a asp-action="Edit" asp-route-id="@Model.CourseId" class="btn btn-warning">Edit Course</a>
+            <a asp-action="Delete" asp-route-id="@Model.CourseId" class="btn btn-danger">Delete Course</a>
+        </div>
+    </div>
+
+    <div class="mb-4">
+        <h2>Projects</h2>
+        <a asp-controller="Projects" asp-action="Create" class="btn btn-success mb-3">Add Project</a>
+
+        @if (ViewBag.Projects != null && ViewBag.Projects.Count > 0)
+        {
+            <div class="row">
+                @foreach (var project in ViewBag.Projects)
+                {
+                    <div class="col-md-6 mb-4">
+                        <div class="card h-100">
+                            <div class="card-body">
+                                <h5 class="card-title">@project.Title</h5>
+                                @if (!string.IsNullOrEmpty(project.Description))
+                                {
+                                    <p class="card-text">@project.Description</p>
+                                }
+                                @if (!string.IsNullOrEmpty(project.Technologies))
+                                {
+                                    <p class="card-text"><small class="text-muted">Tech: @project.Technologies</small></p>
+                                }
+                            </div>
+                            <div class="card-footer bg-light">
+                                <a asp-controller="Projects" asp-action="Details" asp-route-id="@project.ProjectId" class="btn btn-sm btn-primary">View</a>
+                                <a asp-controller="Projects" asp-action="Edit" asp-route-id="@project.ProjectId" class="btn btn-sm btn-warning">Edit</a>
+                                <a asp-controller="Projects" asp-action="Delete" asp-route-id="@project.ProjectId" class="btn btn-sm btn-danger">Delete</a>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+        else
+        {
+            <p>No projects yet for this course.</p>
+        }
+    </div>
+
+    <div>
+        <a asp-action="Index" class="btn btn-secondary">Back to Courses</a>
+        <a asp-controller="Home" asp-action="Index" class="btn btn-outline-secondary">Home</a>
+    </div>
+</div>
